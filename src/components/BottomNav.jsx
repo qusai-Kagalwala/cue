@@ -11,11 +11,14 @@
 import { motion, useReducedMotion } from 'motion/react'
 import { SCREENS } from '../lib/screens'
 
-function Item({ label, active, onClick, children, reduce }) {
+function Item({ label, hint, active, onClick, children, reduce }) {
   return (
     <motion.button
       onClick={onClick}
-      aria-label={label}
+      // hint adds a plain-language tooltip (hover/long-press) and enriches the
+      // screen-reader label, so the one-word nav items aren't opaque.
+      title={hint ? `${label} — ${hint}` : label}
+      aria-label={hint ? `${label}: ${hint}` : label}
       aria-current={active ? 'page' : undefined}
       whileTap={reduce ? {} : { scale: 0.9 }}
       className={`relative flex flex-1 flex-col items-center gap-0.5 py-2 text-[9px] font-medium transition-colors ${
@@ -72,6 +75,7 @@ export default function BottomNav({ screen, onNavigate }) {
       <div className="mx-auto flex max-w-lg items-stretch">
         <Item
           label="Learn"
+          hint="Today's lesson"
           reduce={reduce}
           active={screen === SCREENS.CHALLENGE}
           onClick={() => onNavigate(SCREENS.CHALLENGE)}
@@ -84,6 +88,7 @@ export default function BottomNav({ screen, onNavigate }) {
 
         <Item
           label="Map"
+          hint="All stages and your progress"
           reduce={reduce}
           active={screen === SCREENS.MAP}
           onClick={() => onNavigate(SCREENS.MAP)}
@@ -95,6 +100,7 @@ export default function BottomNav({ screen, onNavigate }) {
 
         <Item
           label="Sandbox"
+          hint="Free practice, no scoring pressure"
           reduce={reduce}
           active={screen === SCREENS.SANDBOX}
           onClick={() => onNavigate(SCREENS.SANDBOX)}
@@ -108,6 +114,7 @@ export default function BottomNav({ screen, onNavigate }) {
 
         <Item
           label="Studio"
+          hint="Draft a prompt for a real task"
           reduce={reduce}
           active={screen === SCREENS.STUDIO}
           onClick={() => onNavigate(SCREENS.STUDIO)}
@@ -120,6 +127,7 @@ export default function BottomNav({ screen, onNavigate }) {
 
         <Item
           label="Progress"
+          hint="Your scores over time"
           reduce={reduce}
           active={screen === SCREENS.PROGRESS}
           onClick={() => onNavigate(SCREENS.PROGRESS)}
@@ -132,6 +140,7 @@ export default function BottomNav({ screen, onNavigate }) {
 
         <Item
           label="Settings"
+          hint="Theme, avatar, and more"
           reduce={reduce}
           active={screen === SCREENS.SETTINGS}
           onClick={() => onNavigate(SCREENS.SETTINGS)}
