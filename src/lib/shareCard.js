@@ -1,20 +1,11 @@
 // src/lib/shareCard.js
 // v2-1 — Canvas share card, 1080×1080, fully client-side.
-import { avatarDataUrl } from './avatars'
 
 // System font stacks only: canvas can't reliably wait on webfonts, and a
 // card that sometimes renders in fallback anyway should ALWAYS render in
 // fallback — deterministic beats occasionally-prettier.
 
 
-function loadImage(src) {
-  return new Promise((resolve, reject) => {
-    const img = new Image()
-    img.onload = () => resolve(img)
-    img.onerror = reject
-    img.src = src
-  })
-}
 
 const SIZE = 1080
 const C = {
@@ -55,7 +46,7 @@ function roundRect(ctx, x, y, w, h, r) {
  *   score card (a result):     same + { score }
  * Returns { blob, url } — caller revokes the URL when done.
  */
-export async function makeShareCard({ score = null, level, rank, xp, streak, name = null, variant = 0, avatar = null }) {
+export async function makeShareCard({ score = null, level, rank, xp, streak, name = null, variant = 0 }) {
   const V = CARD_VARIANTS[((variant % CARD_VARIANTS.length) + CARD_VARIANTS.length) % CARD_VARIANTS.length]
   const canvas = document.createElement('canvas')
   canvas.width = SIZE
@@ -81,26 +72,13 @@ export async function makeShareCard({ score = null, level, rank, xp, streak, nam
 
   ctx.textAlign = 'center'
 
-  // Avatar (the stage face) — the hand-drawn SVG character, rasterised on.
-  if (avatar) {
-    const ax = SIZE / 2
-    const ay = 120
-    const d = 104
-    try {
-      const img = await loadImage(avatarDataUrl(avatar, d))
-      ctx.drawImage(img, ax - d / 2, ay - d / 2, d, d)
-    } catch {
-      // skip silently if the avatar art fails to load
-    }
-  }
-
   // Cue mark
   ctx.fillStyle = V.accent
   ctx.font = `bold 92px ${SERIF}`
-  ctx.fillText('Cue', SIZE / 2, avatar ? 250 : 190)
+  ctx.fillText('Cue', SIZE / 2, 190)
   ctx.fillStyle = C.muted
   ctx.font = `28px ${MONO}`
-  ctx.fillText('your cue to ask better', SIZE / 2, avatar ? 300 : 240)
+  ctx.fillText('your cue to ask better', SIZE / 2, 240)
 
   // Centerpiece: score (result card) or rank (journey card)
   if (score != null) {

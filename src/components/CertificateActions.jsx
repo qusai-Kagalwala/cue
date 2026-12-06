@@ -16,7 +16,7 @@ import {
 const ALL_STAGES = STAGE_LIST.map((s) => s.id)
 
 export default function CertificateActions() {
-  const { name, level, xp, avatar, activeStage, stageProgress, theme } = useProgress()
+  const { name, level, xp, activeStage, stageProgress, theme } = useProgress()
   const [busy, setBusy] = useState(false)
   const rank = rankForLevel(level)
 
@@ -27,14 +27,14 @@ export default function CertificateActions() {
   async function png(stageId) {
     setBusy(true)
     try {
-      await downloadCertificatePNG({ stageId, name, rank, xp, avatar, theme })
+      await downloadCertificatePNG({ stageId, name, rank, xp, theme })
     } finally {
       setBusy(false)
     }
   }
 
   function pdf(stageId) {
-    printCertificatePDF({ stageId, name, rank, xp, avatar, theme })
+    printCertificatePDF({ stageId, name, rank, xp, theme })
   }
 
   return (

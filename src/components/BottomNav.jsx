@@ -140,7 +140,7 @@ export default function BottomNav({ screen, onNavigate }) {
 
         <Item
           label="Settings"
-          hint="Theme, avatar, and more"
+          hint="Theme, sound, and more"
           reduce={reduce}
           active={screen === SCREENS.SETTINGS}
           onClick={() => onNavigate(SCREENS.SETTINGS)}

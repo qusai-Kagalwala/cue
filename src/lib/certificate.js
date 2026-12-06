@@ -7,19 +7,10 @@
 // A stage counts as complete when its currentLessonIndex >= 8. The "master"
 // certificate is for finishing all five stages.
 
-import { avatarDataUrl } from './avatars'
 
 const W = 1400
 const H = 990 // ~A4 landscape ratio
 
-function loadImage(src) {
-  return new Promise((resolve, reject) => {
-    const img = new Image()
-    img.onload = () => resolve(img)
-    img.onerror = reject
-    img.src = src
-  })
-}
 
 const PALETTES = {
   dark: {
@@ -82,7 +73,7 @@ function todayLong() {
  * Draw a certificate to a canvas and return it.
  * opts: { stageId? ('all' for master), name, rank, xp }
  */
-async function drawCertificate({ stageId = 'all', name, rank, xp, avatar = null, theme = 'dark' }) {
+async function drawCertificate({ stageId = 'all', name, rank, xp, theme = 'dark' }) {
   const C = PALETTES[theme] ?? PALETTES.dark
   const canvas = document.createElement('canvas')
   canvas.width = W
@@ -129,22 +120,10 @@ async function drawCertificate({ stageId = 'all', name, rank, xp, avatar = null,
 
   // recipient
   ctx.fillStyle = C.muted
-  // avatar (the hand-drawn SVG) above the name, if chosen
-  if (avatar) {
-    try {
-      const d = 84
-      const img = await loadImage(avatarDataUrl(avatar, d))
-      ctx.drawImage(img, W / 2 - d / 2, 372 - d / 2, d, d)
-    } catch {
-      // skip silently if the avatar art fails to load
-    }
-    ctx.fillStyle = C.muted
-  }
-
   ctx.font = `22px ${SERIF}`
-  ctx.fillText('This certifies that', W / 2, avatar ? 438 : 372)
+  ctx.fillText('This certifies that', W / 2, 372)
 
-  const nameY = avatar ? 508 : 452
+  const nameY = 452
   ctx.fillStyle = C.ink
   ctx.font = `bold 66px ${SERIF}`
   ctx.fillText(name || 'A Prompt Practitioner', W / 2, nameY)

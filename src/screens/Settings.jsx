@@ -6,14 +6,13 @@
 import { useState } from 'react'
 import { useProgress } from '../hooks/useProgress'
 import { PERSONAS } from '../data/lessons'
-import { AVATARS, DEFAULT_AVATAR, avatarSvg } from '../lib/avatars'
 import { SCREENS } from '../lib/screens'
 import ConfirmDialog from '../components/ConfirmDialog'
 import Icon from '../components/Icon'
 import { downloadExport, validateImport, applyImport } from '../lib/portability'
 
 export default function Settings({ onNavigate }) {
-  const { persona, setPersona, avatar, setAvatar, resetProgress, level, theme, setTheme, soundOn, setSound, doodlesOn, setDoodles, testMode, enableTestMode, disableTestMode } = useProgress()
+  const { persona, setPersona, resetProgress, level, theme, setTheme, soundOn, setSound, doodlesOn, setDoodles, testMode, enableTestMode, disableTestMode } = useProgress()
   const [confirming, setConfirming] = useState(false)
   const [importError, setImportError] = useState(null)
   const [importReady, setImportReady] = useState(null) // validated file waiting for confirm
@@ -73,35 +72,6 @@ export default function Settings({ onNavigate }) {
         </h1>
       </header>
 
-      {/* Persona */}
-      <section className="space-y-3">
-        <div>
-          <h2 className="font-display font-semibold">Your stage face</h2>
-          <p className="text-sm text-muted">
-            Pick a display picture — it appears on your share card and
-            certificate. Purely for fun.
-          </p>
-        </div>
-        <div className="grid grid-cols-6 gap-2 sm:grid-cols-8">
-          {AVATARS.map((a) => {
-            const active = (avatar ?? DEFAULT_AVATAR) === a.id
-            return (
-              <button
-                key={a.id}
-                onClick={() => setAvatar(a.id)}
-                aria-pressed={active}
-                title={a.label}
-                className={`flex aspect-square items-center justify-center rounded-xl border p-1 transition-colors ${
-                  active
-                    ? 'border-cue bg-cue/10'
-                    : 'border-line bg-raised hover:border-cue-dim'
-                }`}
-                dangerouslySetInnerHTML={{ __html: avatarSvg(a.id, 44) }}
-              />
-            )
-          })}
-        </div>
-      </section>
 
       <section className="space-y-3">
         <div>
