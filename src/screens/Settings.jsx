@@ -12,10 +12,13 @@ import ConfirmDialog from '../components/ConfirmDialog'
 import { downloadExport, validateImport, applyImport } from '../lib/portability'
 
 export default function Settings({ onNavigate }) {
-  const { persona, setPersona, avatar, setAvatar, resetProgress, level, theme, setTheme, soundOn, setSound, doodlesOn, setDoodles } = useProgress()
+  const { persona, setPersona, avatar, setAvatar, resetProgress, level, theme, setTheme, soundOn, setSound, doodlesOn, setDoodles, testMode, enableTestMode, disableTestMode } = useProgress()
   const [confirming, setConfirming] = useState(false)
   const [importError, setImportError] = useState(null)
   const [importReady, setImportReady] = useState(null) // validated file waiting for confirm
+  const [testPw, setTestPw] = useState('')
+  const [testPwError, setTestPwError] = useState(false)
+  const themeUnlocked = level >= 3 || testMode
 
   // v2-14 — read the chosen file, validate, stage for confirmation
   function handleImportFile(e) {
@@ -138,7 +141,7 @@ export default function Settings({ onNavigate }) {
         <div>
           <h2 className="font-display font-semibold">Theme</h2>
           <p className="text-sm text-muted">
-            {level >= 3
+            {themeUnlocked
               ? 'House lights up or down — your call.'
               : 'The light theme unlocks at Level 3. Dark suits the stage until then.'}
           </p>
@@ -146,7 +149,7 @@ export default function Settings({ onNavigate }) {
         <div className="flex flex-wrap gap-2">
           {[
             ['dark', '🌙 Dark', true],
-            ['light', '☀️ Light', level >= 3],
+            ['light', '☀️ Light', themeUnlocked],
           ].map(([id, label, unlocked]) => {
             const active = theme === id
             return (
@@ -263,6 +266,62 @@ export default function Settings({ onNavigate }) {
           <p className="font-mono text-xs text-over" role="alert">
             {importError}
           </p>
+        )}
+      </section>
+
+      {/* Test mode — password-gated. Lifts the XP gates (light theme, the
+          Encore, any level-locked feature) so everything is reachable for
+          testing, WITHOUT changing real XP, level or theme. Session-only. */}
+      <section className="space-y-3">
+        <div>
+          <h2 className="font-display font-semibold">Test mode</h2>
+          <p className="text-sm text-muted">
+            {testMode
+              ? 'On — every XP-locked feature is open for testing. Your real XP, level and progress are unchanged. Turns off on refresh.'
+              : 'Enter the access code to unlock everything for testing, without changing your real progress.'}
+          </p>
+        </div>
+        {testMode ? (
+          <button
+            onClick={() => {
+              disableTestMode()
+              setTestPw('')
+            }}
+            className="rounded-full border border-cue bg-cue/10 px-4 py-2 text-sm text-cue transition-colors hover:bg-cue/20"
+          >
+            ✓ Test mode on — turn off
+          </button>
+        ) : (
+          <form
+            className="flex flex-wrap items-center gap-2"
+            onSubmit={(e) => {
+              e.preventDefault()
+              const ok = enableTestMode(testPw)
+              setTestPwError(!ok)
+              if (ok) setTestPw('')
+            }}
+          >
+            <input
+              type="password"
+              value={testPw}
+              onChange={(e) => {
+                setTestPw(e.target.value)
+                setTestPwError(false)
+              }}
+              placeholder="access code"
+              aria-label="Test mode access code"
+              className="min-w-0 flex-1 rounded-lg border border-line bg-raised px-3 py-2 text-sm text-ink placeholder:text-faint focus:border-cue focus:outline-none"
+            />
+            <button
+              type="submit"
+              className="rounded-lg border border-line bg-raised px-4 py-2 text-sm text-ink transition-colors hover:border-cue-dim hover:text-cue"
+            >
+              Unlock
+            </button>
+            {testPwError && (
+              <p className="w-full text-xs text-over">That code didn't match.</p>
+            )}
+          </form>
         )}
       </section>
 

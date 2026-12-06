@@ -17,7 +17,7 @@ import ResultsPanel from '../components/ResultsPanel'
 const ENCORE_GATE_LEVEL = 4
 
 export default function Encore({ onExit }) {
-  const { level, encoreDoneToday } = useProgress()
+  const { level, encoreDoneToday, testMode } = useProgress()
   const today = todayKey()
   const boss = encoreForDate(today)
 
@@ -26,8 +26,8 @@ export default function Encore({ onExit }) {
   const [result, setResult] = useState(null)
   const [award, setAward] = useState(null)
 
-  // ---- Gate: locked below Level 4 ----
-  if (level < ENCORE_GATE_LEVEL) {
+  // ---- Gate: locked below Level 4 (Test Mode lifts it) ----
+  if (level < ENCORE_GATE_LEVEL && !testMode) {
     return (
       <div className="mx-auto max-w-md space-y-4 pt-10 text-center">
         <p className="font-mono text-xs uppercase tracking-widest text-faint">

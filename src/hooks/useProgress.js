@@ -16,6 +16,12 @@ import {
 } from '../lib/storage'
 import { isGodMode, godState, subscribeGodMode, setGodStage } from '../lib/godMode'
 import {
+  isTestMode,
+  subscribeTestMode,
+  tryEnterTestMode,
+  exitTestMode,
+} from '../lib/testMode'
+import {
   awardXP,
   levelFor,
   xpToNextLevel,
@@ -53,6 +59,12 @@ function getSnapshot() {
 // action changes what it should show (e.g. switching stage in the demo).
 subscribeGodMode(() => {
   godSnapshot = isGodMode() ? godState(state) : null
+  listeners.forEach((l) => l())
+})
+
+// Test Mode changes no state — it only flips the gates — so toggling it just
+// needs a re-render so the gate checks re-evaluate.
+subscribeTestMode(() => {
   listeners.forEach((l) => l())
 })
 
@@ -272,10 +284,21 @@ export function setSound(on) {
 
 export function setTheme(theme, force = false) {
   // Light is normally a Level-3 unlock inside the app; the landing passes
-  // force=true so a first-time visitor can preview it before entering.
-  if (theme === 'light' && !force && state.level < 3) return
+  // force=true so a first-time visitor can preview it before entering, and
+  // Test Mode lifts the gate the same way.
+  if (theme === 'light' && !force && !isTestMode() && state.level < 3) return
   if (theme !== 'light' && theme !== 'dark') return
   setState({ theme })
+}
+
+/** Try to turn Test Mode on with the Settings password. Returns success. */
+export function enableTestMode(password) {
+  return tryEnterTestMode(password)
+}
+
+/** Turn Test Mode off — back to the real gates. */
+export function disableTestMode() {
+  exitTestMode()
 }
 
 /** Set the current lesson's flow stage: 'guided' | 'assisted' | 'solo'. */
@@ -342,6 +365,10 @@ export function useProgress() {
     soundOn: s.soundOn ?? false,
     doodlesOn: s.doodlesOn ?? true,
     dailyLessonIndex: dailyLessonIndexFor(todayKey(), TOTAL_LESSONS),
+    // Test Mode (session-only): real XP/level stay as-is; this just reports
+    // whether the XP gates should be treated as lifted for testing.
+    testMode: isTestMode(),
+    unlocked: isTestMode(),
     // actions
     setPersona,
     setAvatar,
@@ -356,5 +383,7 @@ export function useProgress() {
     setTheme,
     goToLesson,
     resetProgress,
+    enableTestMode,
+    disableTestMode,
   }
 }
