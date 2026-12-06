@@ -112,8 +112,8 @@ export default function SeasonReport() {
         {/* Sibling tabs — the Playbill (v2-13) lands beside this */}
         <div role="tablist" aria-label="Your progress" className="flex gap-1 rounded-xl border border-line bg-surface p-1">
           {[
-            ['report', 'Season Report'],
-            ['playbill', 'The Playbill'],
+            ['report', 'Progress'],
+            ['playbill', 'Achievements'],
           ].map(([id, label]) => (
             <button
               key={id}

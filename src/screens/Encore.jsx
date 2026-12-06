@@ -13,6 +13,7 @@ import { appendAttempt, saveToLibrary, LIBRARY_THRESHOLD } from '../lib/storage'
 import PromptInput from '../components/PromptInput'
 import CurtainLoader from '../components/CurtainLoader'
 import ResultsPanel from '../components/ResultsPanel'
+import Icon from '../components/Icon'
 
 const ENCORE_GATE_LEVEL = 4
 
@@ -33,15 +34,15 @@ export default function Encore({ onExit }) {
         <p className="font-mono text-xs uppercase tracking-widest text-faint">
           the encore
         </p>
-        <h1 className="font-display text-3xl font-bold text-faint">🔒</h1>
+        <h1 className="flex justify-center text-faint"><Icon name="lock" size={40} /></h1>
         <p className="leading-relaxed text-muted">
-          The Encore unlocks at{' '}
+          The Daily Challenge unlocks at{' '}
           <span className="text-cue">Level {ENCORE_GATE_LEVEL}</span>. One boss
           challenge a day — every skill from all eight lessons, under a tight
           token budget, for 100 base XP.
         </p>
         <p className="font-mono text-xs text-faint">
-          you're Level {level} — keep going 🎭
+          you're Level {level} — keep going
         </p>
         <button
           onClick={onExit}
@@ -80,7 +81,7 @@ export default function Encore({ onExit }) {
     if (!evaluation.offline && evaluation.score >= LIBRARY_THRESHOLD) {
       saveToLibrary({
         lessonId: 'encore',
-        title: `Encore · ${boss.title}`,
+        title: `Daily Challenge · ${boss.title}`,
         prompt,
         score: evaluation.score,
       })
@@ -111,7 +112,7 @@ export default function Encore({ onExit }) {
       {encoreDoneToday && status === 'idle' && (
         <div className="rounded-xl border border-cue-dim bg-cue/5 p-4 text-sm leading-relaxed text-muted">
           <span className="text-ink">Tonight's show is done.</span> You've
-          taken today's Encore bow — a new boss walks on at midnight. You can
+          done today's Daily Challenge — a new one arrives at midnight. You can
           still rehearse below, but the XP is claimed.
         </div>
       )}

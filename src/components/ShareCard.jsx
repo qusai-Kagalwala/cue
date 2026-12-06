@@ -66,7 +66,7 @@ export default function ShareCard({ score = null, label = 'Share your card' }) {
           disabled={busy}
           className="rounded-lg border border-cue-dim px-5 py-2.5 text-sm text-cue transition-colors hover:bg-cue/10 disabled:opacity-60"
         >
-          {busy ? 'setting the stage…' : `🎭 ${label}`}
+          {busy ? 'setting the stage…' : label}
         </button>
       ) : (
         <div className="space-y-3">
@@ -91,7 +91,7 @@ export default function ShareCard({ score = null, label = 'Share your card' }) {
               disabled={busy}
               className="rounded-lg border border-line px-4 py-2 font-mono text-xs text-muted transition-colors hover:text-ink disabled:opacity-60"
             >
-              🎨 restyle
+              restyle
             </button>
           </div>
         </div>

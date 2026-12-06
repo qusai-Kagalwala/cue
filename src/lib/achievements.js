@@ -24,21 +24,21 @@ function anyStageHas(state, ids) {
 export const ACHIEVEMENTS = [
   {
     id: 'audition',
-    sticker: '🎬',
+    sticker: 'filmstrip',
     title: 'Audition Complete',
     description: 'Took the audition before the first lesson.',
     check: ({ state }) => state.auditionAttempt != null,
   },
   {
     id: 'first-curtain',
-    sticker: '🎟',
+    sticker: 'ticket',
     title: 'First Curtain',
     description: 'Completed your first assessment.',
     check: ({ attempts }) => attempts.length >= 1,
   },
   {
     id: 'act-one',
-    sticker: '🎞',
+    sticker: 'filmstrip',
     title: 'Act One',
     description: 'Cleared Lessons 1 through 4.',
     check: ({ state }) =>
@@ -46,7 +46,7 @@ export const ACHIEVEMENTS = [
   },
   {
     id: 'closing-night',
-    sticker: '🎆',
+    sticker: 'star',
     title: 'Closing Night',
     description: 'All eight lessons complete.',
     check: ({ state }) =>
@@ -54,28 +54,28 @@ export const ACHIEVEMENTS = [
   },
   {
     id: 'full-house',
-    sticker: '🎪',
+    sticker: 'trophy',
     title: 'Full House',
     description: '20 or more performances on record.',
     check: ({ attempts }) => attempts.length >= 20,
   },
   {
     id: 'encore',
-    sticker: '👏',
+    sticker: 'clap',
     title: 'Encore!',
     description: 'Took a bow at the daily boss.',
     check: ({ state }) => state.encoreDone != null,
   },
   {
     id: 'weeks-run',
-    sticker: '🔥',
+    sticker: 'flame',
     title: "Week's Run",
     description: 'A 7-day streak — the show ran all week.',
     check: ({ state }) => (state.streak?.count ?? 0) >= 7,
   },
   {
     id: 'playwright',
-    sticker: '🖋',
+    sticker: 'quill',
     title: 'Playwright',
     description: 'Reached the top of the rank ladder.',
     check: ({ state }) => (state.level ?? 1) >= 5,

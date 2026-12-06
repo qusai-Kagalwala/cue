@@ -54,13 +54,13 @@ export default function CertificateActions() {
           disabled={busy}
           className="rounded-lg bg-cue px-4 py-2 text-sm font-medium text-stage transition-colors hover:bg-cue-bright disabled:opacity-60"
         >
-          {busy ? 'Preparing…' : '⬇ Download PNG'}
+          {busy ? 'Preparing…' : 'Download PNG'}
         </button>
         <button
           onClick={() => pdf(activeStage)}
           className="rounded-lg border border-cue-dim px-4 py-2 text-sm text-cue transition-colors hover:bg-cue/10"
         >
-          🖨 Print / Save PDF
+          Print / Save PDF
         </button>
       </div>
 
@@ -75,13 +75,13 @@ export default function CertificateActions() {
               disabled={busy}
               className="rounded-lg bg-cue px-4 py-2 text-sm font-medium text-stage transition-colors hover:bg-cue-bright disabled:opacity-60"
             >
-              ⬇ Master PNG
+              Master PNG
             </button>
             <button
               onClick={() => pdf('all')}
               className="rounded-lg border border-cue-dim px-4 py-2 text-sm text-cue transition-colors hover:bg-cue/10"
             >
-              🖨 Master PDF
+              Master PDF
             </button>
           </div>
         </div>

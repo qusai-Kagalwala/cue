@@ -9,6 +9,7 @@ import { PERSONAS } from '../data/lessons'
 import { AVATARS, DEFAULT_AVATAR, avatarSvg } from '../lib/avatars'
 import { SCREENS } from '../lib/screens'
 import ConfirmDialog from '../components/ConfirmDialog'
+import Icon from '../components/Icon'
 import { downloadExport, validateImport, applyImport } from '../lib/portability'
 
 export default function Settings({ onNavigate }) {
@@ -148,9 +149,9 @@ export default function Settings({ onNavigate }) {
         </div>
         <div className="flex flex-wrap gap-2">
           {[
-            ['dark', '🌙 Dark', true],
-            ['light', '☀️ Light', themeUnlocked],
-          ].map(([id, label, unlocked]) => {
+            ['dark', 'Dark', 'moon', true],
+            ['light', 'Light', 'sun', themeUnlocked],
+          ].map(([id, label, icon, unlocked]) => {
             const active = theme === id
             return (
               <button
@@ -166,7 +167,10 @@ export default function Settings({ onNavigate }) {
                       : 'cursor-not-allowed border-line bg-surface text-faint'
                 }`}
               >
-                {unlocked ? label : `🔒 ${label.split(' ')[1]} · Lv 3`}
+                <span className="inline-flex items-center gap-1.5">
+                  <Icon name={unlocked ? icon : 'lock'} />
+                  {unlocked ? label : `${label} · Lv 3`}
+                </span>
               </button>
             )
           })}
@@ -191,7 +195,9 @@ export default function Settings({ onNavigate }) {
               : 'border-line bg-raised text-ink hover:border-cue-dim hover:text-cue'
           }`}
         >
-          {soundOn ? '🔊 Sound on' : '🔇 Sound off'}
+          <span className="inline-flex items-center gap-1.5">
+            <Icon name={soundOn ? 'sound' : 'mute'} /> {soundOn ? 'Sound on' : 'Sound off'}
+          </span>
         </button>
       </section>
 
@@ -213,7 +219,9 @@ export default function Settings({ onNavigate }) {
               : 'border-line bg-raised text-ink hover:border-cue-dim hover:text-cue'
           }`}
         >
-          {doodlesOn ? '✨ Doodles on' : '⬛ Doodles off'}
+          <span className="inline-flex items-center gap-1.5">
+            <Icon name={doodlesOn ? 'sparkle' : 'square'} /> {doodlesOn ? 'Doodles on' : 'Doodles off'}
+          </span>
         </button>
       </section>
 
@@ -231,7 +239,7 @@ export default function Settings({ onNavigate }) {
           onClick={() => onNavigate(SCREENS.PROGRAMME)}
           className="rounded-lg border border-cue-dim px-5 py-2 text-sm text-cue transition-colors hover:bg-cue/10"
         >
-          🎭 Open the Programme
+          <span className="inline-flex items-center gap-1.5"><Icon name="book" /> Open the Programme</span>
         </button>
       </section>
 
@@ -250,10 +258,10 @@ export default function Settings({ onNavigate }) {
             onClick={downloadExport}
             className="rounded-lg border border-cue-dim px-5 py-2 text-sm text-cue transition-colors hover:bg-cue/10"
           >
-            ⬇ Export my data
+            <span className="inline-flex items-center gap-1.5"><Icon name="down" /> Export my data</span>
           </button>
           <label className="cursor-pointer rounded-lg border border-line px-5 py-2 text-sm text-muted transition-colors hover:border-cue-dim hover:text-cue">
-            ⬆ Import from file
+            <span className="inline-flex items-center gap-1.5"><Icon name="up" /> Import from file</span>
             <input
               type="file"
               accept="application/json,.json"
@@ -289,7 +297,7 @@ export default function Settings({ onNavigate }) {
             }}
             className="rounded-full border border-cue bg-cue/10 px-4 py-2 text-sm text-cue transition-colors hover:bg-cue/20"
           >
-            ✓ Test mode on — turn off
+            <span className="inline-flex items-center gap-1.5"><Icon name="check" /> Test mode on — turn off</span>
           </button>
         ) : (
           <form

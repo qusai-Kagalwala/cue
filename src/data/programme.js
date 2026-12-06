@@ -34,11 +34,11 @@ export const PROGRAMME = [
     title: 'Finding your way around',
     items: [
       ['The stage (home)', 'Your current lesson — the app opens straight into it.'],
-      ['The lesson map 🗺', 'All 8 lessons: replay any finished one for a better score (half XP), or re-practice the warm-up and rehearsal anytime.'],
-      ['The Sandbox 🧪', 'Bring real life in. Freeplay scores any prompt you\'re working on. The Critic\'s Review reads a prompt AND the answer some AI gave you, and tells you what to fix.'],
-      ['The library 📖', 'Your best prompts (58+) are saved here automatically. Copy one whenever real life needs it.'],
-      ['Your progress 📈', 'The Season Report charts every attempt you\'ve made. The Playbill collects your achievement stickers.'],
-      ['Settings ⚙', 'Switch persona or theme, back up your data, or start fresh.'],
+      ['The lesson map', 'All 8 lessons: replay any finished one for a better score (half XP), or re-practice the warm-up and rehearsal anytime.'],
+      ['Practice', 'Bring real life in. Freeplay scores any prompt you\'re working on. The Critic\'s Review reads a prompt AND the answer some AI gave you, and tells you what to fix.'],
+      ['The library', 'Your best prompts (58+) are saved here automatically. Copy one whenever real life needs it.'],
+      ['Your progress', 'The Season Report charts every attempt you\'ve made. The Playbill collects your achievement stickers.'],
+      ['Settings', 'Switch persona or theme, back up your data, or start fresh.'],
     ],
   },
   {
@@ -48,10 +48,10 @@ export const PROGRAMME = [
       'Past the everyday stages, Cue teaches the skills that matter more as AI gets smarter — not phrasing a prompt, but directing a system:',
     ],
     items: [
-      ['Agent 🤖', 'Briefing a coding agent (like Claude Code or Cursor): the task, the guardrails, and how you\'ll know it\'s done.'],
-      ['Context 📚', 'Choosing what to feed an AI so it answers well — the right sources, the noise cut, the structure clear.'],
-      ['Automation ⚙️', 'Describing a workflow you could hand to n8n or Zapier: the trigger, the steps, the conditions, the output.'],
-      ['System 🎛️', 'Writing the standing rules that govern an AI every turn — who it is, what it won\'t do, how it sounds.'],
+      ['Agent', 'Briefing a coding agent (like Claude Code or Cursor): the task, the guardrails, and how you\'ll know it\'s done.'],
+      ['Context', 'Choosing what to feed an AI so it answers well — the right sources, the noise cut, the structure clear.'],
+      ['Automation', 'Describing a workflow you could hand to n8n or Zapier: the trigger, the steps, the conditions, the output.'],
+      ['System', 'Writing the standing rules that govern an AI every turn — who it is, what it won\'t do, how it sounds.'],
     ],
     footer: 'Same three steps as every stage — these just aim higher.',
   },
@@ -63,13 +63,13 @@ export const PROGRAMME = [
       'You are shown a real AI answer, with a hidden mistake or gap, and you learn to:',
     ],
     items: [
-      ['Read closely 👀', 'Say back what it actually said — not what you assumed.'],
-      ['Spot the gap & catch the flaw 🔍', 'Find what is missing or plainly wrong.'],
-      ['Check the claim ⚖️', 'Notice what it states as fact with no real basis.'],
-      ['Correct & keep ✅', 'Fix the biggest problem, and keep the useful part.'],
-      ['Read the medium 🛡️', 'Turn the same skill on AI-made photos, videos, and code — verify the source instead of guessing real-or-fake.'],
+      ['Read closely', 'Say back what it actually said — not what you assumed.'],
+      ['Spot the gap & catch the flaw', 'Find what is missing or plainly wrong.'],
+      ['Check the claim', 'Notice what it states as fact with no real basis.'],
+      ['Correct & keep', 'Fix the biggest problem, and keep the useful part.'],
+      ['Read the medium', 'Turn the same skill on AI-made photos, videos, and code — verify the source instead of guessing real-or-fake.'],
     ],
-    footer: 'The most important skill as AI gets more capable: not just asking well, but reading well. 🎭',
+    footer: 'The most important skill as AI gets more capable: not just asking well, but reading well.',
   },
   {
     id: 'rewards',
@@ -80,9 +80,9 @@ export const PROGRAMME = [
     items: [
       ['Ranks', 'Understudy → Ensemble → Lead → Director → Playwright. The Audition sets where you start; XP does the climbing.'],
       ['Level 3', 'Unlocks the light theme — house lights up.'],
-      ['Level 4', 'Unlocks The Encore: one boss challenge a day, every skill at once, big XP.'],
+      ['Level 4', 'Unlocks the Daily Challenge: one challenge a day, every skill at once, big XP.'],
       ['Every level', 'One more Sandbox evaluation per day.'],
-      ['The daily ★', 'One lesson each day carries bonus XP — look for the star.'],
+      ['The daily', 'One lesson each day carries bonus XP — look for the star.'],
     ],
   },
   {
@@ -104,7 +104,7 @@ export const PROGRAMME = [
     id: 'howto',
     title: 'How do I…',
     items: [
-      ['…hear my prompt instead of typing?', 'Tap the 🎤 next to Submit and speak — English or हिंदी (where your browser supports it).'],
+      ['…hear my prompt instead of typing?', 'Tap the next to Submit and speak — English or हिंदी (where your browser supports it).'],
       ['…share my score?', 'After a real evaluation, or from the finale: "Share this score" makes a card you can post or download.'],
       ['…retake the audition?', 'Finish all 8 lessons — the finale offers the same task again and shows how far you\'ve come, word by word.'],
       ['…practice without spending my Sandbox evaluations?', 'The warm-up and rehearsal steps are always free, from any lesson on the map.'],
@@ -115,7 +115,7 @@ export const PROGRAMME = [
     id: 'next',
     title: 'And next…',
     body: [
-      'Cue teaches ten stages — Text, Image, Video, Audio for everyday craft; Code, Agent, Context, Automation, System for directing AI; and Reading, the capstone, for understanding what the AI gives back. Same theatre, many productions. 🎭',
+      'Cue teaches ten stages — Text, Image, Video, Audio for everyday craft; Code, Agent, Context, Automation, System for directing AI; and Reading, the capstone, for understanding what the AI gives back. Same theatre, many productions.',
     ],
   },
 ]

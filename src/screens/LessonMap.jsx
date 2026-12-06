@@ -12,6 +12,7 @@ import InlineHint from '../components/InlineHint'
 import { LESSONS } from '../data/lessons'
 import { SCREENS } from '../lib/screens'
 import StagePicker from '../components/StagePicker'
+import Icon from '../components/Icon'
 
 function LockIcon() {
   return (
@@ -74,7 +75,7 @@ export default function LessonMap({ onNavigate, onPractice }) {
             The Studio: bring something you want to make, get a strong prompt
           </span>
         </span>
-        <span aria-hidden="true" className="text-cue">✎</span>
+        
       </button>
 
       {/* Library entry — reachable on mobile where the bottom nav has no slot
@@ -91,7 +92,7 @@ export default function LessonMap({ onNavigate, onPractice }) {
             The best prompts you've written, saved to reuse in real life
           </span>
         </span>
-        <span aria-hidden="true" className="text-muted">📚</span>
+        <Icon name="book" className="text-muted" />
       </button>
 
       {/* Certificate entry — the completion page holds the certificate + share
@@ -110,7 +111,7 @@ export default function LessonMap({ onNavigate, onPractice }) {
               You finished this stage — view and download your certificate
             </span>
           </span>
-          <span aria-hidden="true" className="text-cue">🎓</span>
+          <span aria-hidden="true" className="text-cue"><Icon name="cap" size={18} /></span>
         </button>
       )}
 
@@ -166,7 +167,7 @@ export default function LessonMap({ onNavigate, onPractice }) {
                         : 'border border-line text-faint'
                   }`}
                 >
-                  {locked ? <LockIcon /> : done && !current ? '✓' : i + 1}
+                  {locked ? <LockIcon /> : done && !current ? <Icon name='check' size={14} /> : i + 1}
                 </motion.span>
 
                 <span className="min-w-0 flex-1">
@@ -198,13 +199,13 @@ export default function LessonMap({ onNavigate, onPractice }) {
                     onClick={() => onPractice(lesson.id, 'guided')}
                     className="rounded-full border border-line px-3 py-1 font-mono text-[11px] text-muted transition-colors hover:border-cue-dim hover:text-cue"
                   >
-                    ✎ guided
+                    guided
                   </button>
                   <button
                     onClick={() => onPractice(lesson.id, 'assisted')}
                     className="rounded-full border border-line px-3 py-1 font-mono text-[11px] text-muted transition-colors hover:border-cue-dim hover:text-cue"
                   >
-                    ✎ assisted
+                    assisted
                   </button>
                 </div>
               )}
@@ -219,10 +220,10 @@ export default function LessonMap({ onNavigate, onPractice }) {
         className="mt-4 w-full rounded-xl border border-cue-dim bg-cue/5 p-4 text-left transition-colors hover:border-cue"
       >
         <p className="font-mono text-xs uppercase tracking-widest text-faint">
-          the encore · daily boss
+          daily challenge
         </p>
         <p className="mt-1 font-display text-lg font-semibold text-cue">
-          {encoreUnlocked ? "Tonight's challenge awaits 🎭" : '🔒 Unlocks at Level 4'}
+          {encoreUnlocked ? "Tonight's challenge awaits" : <span className="inline-flex items-center gap-1.5"><Icon name="lock" /> Unlocks at Level 4</span>}
         </p>
         <p className="mt-0.5 text-sm text-muted">
           Every skill at once, tight token budget, 100 base XP — one bow per day.

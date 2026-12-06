@@ -145,7 +145,7 @@ export async function makeShareCard({ score = null, level, rank, xp, streak, nam
   const stats = [
     [`Lv ${level}`, 'level'],
     [`${xp}`, 'xp'],
-    [`${streak}🔥`, 'streak'],
+    [`${streak}`, 'streak'],
   ]
   const pillW = 250
   const gap = 40

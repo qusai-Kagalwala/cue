@@ -12,6 +12,7 @@
 import { motion } from 'motion/react'
 import { useProgress, setActiveStage } from '../hooks/useProgress'
 import { STAGE_LIST, isStagePlayable } from '../data/stages'
+import Icon from './Icon'
 
 // Which stages are the "advanced / agentic" cluster. Everything else is core.
 const ADVANCED = new Set(['code', 'agent', 'rag', 'automation', 'system', 'comprehend'])
@@ -41,7 +42,7 @@ function StageButton({ stage, active, playable, onChoose, index, reduce }) {
             active ? 'text-cue' : playable ? 'text-ink' : 'text-muted'
           }`}
         >
-          {playable ? stage.label : `🔒 ${stage.label}`}
+          {playable ? stage.label : <span className="inline-flex items-center gap-1.5"><Icon name="lock" /> {stage.label}</span>}
           {active && (
             <span className="font-mono text-[10px] uppercase tracking-widest text-cue">
               on stage

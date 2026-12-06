@@ -51,7 +51,7 @@ export default function Landing({ onEnter }) {
           className="rounded-full border border-line px-3 py-1.5 font-mono text-xs text-muted transition-colors hover:border-cue-dim hover:text-cue"
           aria-label={`Switch to ${isLight ? 'dark' : 'light'} theme`}
         >
-          {isLight ? '☾ dark' : '☀ light'}
+          {isLight ? 'Dark' : 'Light'}
         </button>
       </header>
 

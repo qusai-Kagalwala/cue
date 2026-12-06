@@ -9,6 +9,7 @@ import { loadState, loadAttempts } from '../lib/storage'
 import { godAttempts } from '../lib/godMode'
 import { syncPlaybill } from '../lib/achievements'
 import { sharePlaybillCard, shareSingleAchievement } from '../lib/playbillCard'
+import Icon from '../components/Icon'
 
 export default function Playbill() {
   const playbill = syncPlaybill({
@@ -60,10 +61,10 @@ export default function Playbill() {
             }`}
           >
             <p
-              className={`text-3xl ${a.earned ? '' : 'grayscale'}`}
+              className={a.earned ? 'text-cue' : 'text-faint'}
               aria-hidden="true"
             >
-              {a.sticker}
+              <Icon name={a.sticker} size={30} />
             </p>
             <p
               className={`mt-1 font-display text-sm font-semibold ${

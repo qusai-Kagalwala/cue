@@ -98,7 +98,7 @@ export default function ResultsPanel({ result, award, takeaway }) {
               onClick={copyRewrite}
               className="rounded-md border border-line px-2 py-0.5 font-mono text-xs text-muted transition-colors hover:border-cue-dim hover:text-cue"
             >
-              {copied ? 'copied ✓' : 'copy'}
+              {copied ? 'copied' : 'copy'}
             </button>
           </div>
           <p className="rounded-lg border border-line bg-raised p-3 font-mono text-sm leading-relaxed">

@@ -118,7 +118,7 @@ export default function TopBar({ screen, onNavigate }) {
 
           {/* Sandbox */}
           <IconButton
-            label="The Sandbox"
+            label="Practice"
             active={screen === SCREENS.SANDBOX}
             onClick={() => onNavigate(SCREENS.SANDBOX)}
           >
@@ -132,7 +132,7 @@ export default function TopBar({ screen, onNavigate }) {
 
           {/* Studio — draft a real prompt */}
           <IconButton
-            label="The Studio"
+            label="Studio"
             active={screen === SCREENS.STUDIO}
             onClick={() => onNavigate(SCREENS.STUDIO)}
           >

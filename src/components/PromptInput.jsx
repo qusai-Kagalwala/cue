@@ -11,6 +11,7 @@
 import { motion, useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import TokenCounter from './TokenCounter'
+import Icon from './Icon'
 
 export const MAX_PROMPT_CHARS = 2000
 
@@ -150,7 +151,7 @@ export default function PromptInput({
                     : 'border-line text-muted hover:border-cue-dim hover:text-cue'
                 }`}
               >
-                {listening ? '● rec' : '🎤'}
+                {listening ? '● rec' : <Icon name="mic" />}
               </button>
             </>
           )}

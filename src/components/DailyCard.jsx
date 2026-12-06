@@ -16,7 +16,7 @@ export default function DailyCard() {
   if (dailyDoneToday) {
     return (
       <p className="font-mono text-xs text-faint">
-        ★ daily done — streak fed for today
+        daily done — streak fed for today
       </p>
     )
   }
@@ -25,7 +25,7 @@ export default function DailyCard() {
   if (currentLessonIndex === dailyLessonIndex) {
     return (
       <p className="font-mono text-xs text-cue">
-        ★ this is today's daily — +20 XP rides on this one
+        this is today's daily — +20 XP rides on this one
       </p>
     )
   }
@@ -36,7 +36,7 @@ export default function DailyCard() {
       className="flex w-full items-center justify-between rounded-xl border border-cue-dim bg-cue/5 px-4 py-2.5 text-left transition-colors hover:border-cue"
     >
       <span className="text-sm text-ink">
-        <span className="text-cue">★ Today's daily:</span> L{daily.order} ·{' '}
+        <span className="text-cue">Today's daily:</span> L{daily.order} ·{' '}
         {daily.title}
       </span>
       <span className="font-mono text-xs text-muted">+20 XP →</span>

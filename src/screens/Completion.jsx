@@ -126,7 +126,7 @@ export default function Completion({ onGoToMap }) {
           all {totalLessons} lessons complete
         </p>
         <h1 className="font-display text-3xl font-bold text-cue sm:text-4xl">
-          That's a wrap{name ? `, ${name}` : ''} 🎭
+          That's a wrap{name ? `, ${name}` : ''}
         </h1>
         <p className="mx-auto max-w-[48ch] leading-relaxed text-muted">
           {attemptCount > 0
@@ -143,7 +143,7 @@ export default function Completion({ onGoToMap }) {
           value={level}
           sub={xpToNext != null ? `${xpToNext} xp to next` : 'max level'}
         />
-        <Stat label="streak" value={`${streak}🔥`} />
+        <Stat label="streak" value={String(streak)} />
       </div>
 
       {/* Best score per lesson — replay targets at a glance */}
@@ -223,7 +223,7 @@ export default function Completion({ onGoToMap }) {
         Replay any lesson →
       </button>
       <p className="font-mono text-xs text-faint">
-        wondering what else Cue can do? Settings → 🎭 the Programme
+        wondering what else Cue can do? Settings → the Programme
       </p>
       <p className="font-mono text-xs text-faint">
         replays can raise your best scores · half XP

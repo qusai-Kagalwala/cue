@@ -49,7 +49,7 @@ export default function Library() {
       {entries.length === 0 ? (
         <div className="rounded-xl border border-line bg-surface p-8 text-center">
           <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-cue-dim/50 bg-cue/5 text-2xl">
-            📚
+            
           </div>
           <p className="font-display text-base font-semibold text-ink">
             Your best prompts collect here
@@ -84,7 +84,7 @@ export default function Library() {
                     onClick={() => copy(entry)}
                     className="rounded-lg border border-line px-3 py-1 font-mono text-xs text-muted transition-colors hover:border-cue-dim hover:text-cue"
                   >
-                    {copiedAt === entry.timestamp ? 'copied ✓' : 'copy'}
+                    {copiedAt === entry.timestamp ? 'copied' : 'copy'}
                   </button>
                   <button
                     onClick={() => remove(entry.timestamp)}

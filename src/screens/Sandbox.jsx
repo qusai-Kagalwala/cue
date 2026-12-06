@@ -139,7 +139,7 @@ export default function Sandbox() {
     <div className="mx-auto max-w-2xl space-y-5">
       <header className="space-y-1">
         <p className="font-mono text-xs uppercase tracking-widest text-faint">
-          The Sandbox
+          Practice
         </p>
         <h1 className="font-display text-2xl font-semibold sm:text-3xl">
           {tab === 'freeplay' ? 'Freeplay' : "The Critic's Review"}

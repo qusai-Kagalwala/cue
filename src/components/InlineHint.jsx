@@ -7,6 +7,7 @@
 
 import { useState } from 'react'
 import { isHintSeen, markHintSeen } from '../lib/storage'
+import Icon from './Icon'
 
 export default function InlineHint({ id, children }) {
   // Derive the initial visibility once from storage (lazy init — no effect).
@@ -32,7 +33,7 @@ export default function InlineHint({ id, children }) {
 
       <div className="flex items-start gap-3">
         <span aria-hidden="true" className="mt-0.5 shrink-0 text-base text-cue">
-          💡
+          <Icon name="sparkle" />
         </span>
         <p className="text-sm leading-relaxed text-muted">{children}</p>
       </div>

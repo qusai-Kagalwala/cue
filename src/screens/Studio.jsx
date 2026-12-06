@@ -243,13 +243,13 @@ export default function Studio() {
                   onClick={saveDraft}
                   className="rounded-md border border-line px-2.5 py-1 font-mono text-xs text-muted transition-colors hover:border-cue-dim hover:text-cue"
                 >
-                  {saved ? 'saved ✓' : 'save'}
+                  {saved ? 'saved' : 'save'}
                 </button>
                 <button
                   onClick={copyDraft}
                   className="rounded-md border border-cue-dim px-2.5 py-1 font-mono text-xs text-cue transition-colors hover:bg-cue/10"
                 >
-                  {copied ? 'copied ✓' : 'copy'}
+                  {copied ? 'copied' : 'copy'}
                 </button>
               </div>
             </div>

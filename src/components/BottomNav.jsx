@@ -99,7 +99,7 @@ export default function BottomNav({ screen, onNavigate }) {
         </Item>
 
         <Item
-          label="Sandbox"
+          label="Practice"
           hint="Free practice, no scoring pressure"
           reduce={reduce}
           active={screen === SCREENS.SANDBOX}

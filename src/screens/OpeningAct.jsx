@@ -329,7 +329,7 @@ function PersonaBeat({ onNext }) {
             disabled={matching || description.trim().length < 3}
             className="rounded-lg border border-cue-dim px-5 py-2 text-sm text-cue transition-colors hover:bg-cue/10 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {matching ? 'reading the room…' : '✨ Match me to a track'}
+            {matching ? 'reading the room…' : 'Match me to a track'}
           </button>
           <p className="font-mono text-[10px] text-faint">
             or pick for yourself below

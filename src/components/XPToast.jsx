@@ -81,7 +81,7 @@ export default function XPToast({ award }) {
           transition={{ duration: 0.5, delay: 0.15, times: [0, 0.6, 1] }}
         >
           Level {award.newLevel}
-          {name ? `, ${name}` : ''} 🎭
+          {name ? `, ${name}` : ''}
         </motion.p>
         <p className="font-mono text-xs text-muted">
           +{xp} XP ({breakdown})
