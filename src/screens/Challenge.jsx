@@ -35,7 +35,12 @@ export default function Challenge({ onNavigate }) {
   } = useProgress()
   const { status, result, award, submit, reset } = useEvaluation()
   const [prompt, setPrompt] = useState('')
-  const [conceptOpen, setConceptOpen] = useState(true)
+  // "The idea" opens by default on desktop (two-panel, room to spare) but
+  // collapsed on mobile, where it otherwise pushes the scenario + prompt box
+  // below the fold. Still one tap to expand.
+  const [conceptOpen, setConceptOpen] = useState(
+    () => typeof window === 'undefined' || window.innerWidth >= 1024
+  )
   const [showShortcuts, setShowShortcuts] = useState(false)
 
   const evaluating = status === 'evaluating'
@@ -163,17 +168,21 @@ export default function Challenge({ onNavigate }) {
           </h1>
         </header>
 
-        {/* v2-10 — today's daily, one line, only while idle */}
-        {status === 'idle' && <DailyCard />}
+        {/* v2-10 — today's daily; hidden on mobile so it doesn't push the
+            scenario + input below the fold (nice-to-have, not pre-attempt). */}
+        {status === 'idle' && (
+          <div className="hidden sm:block">
+            <DailyCard />
+          </div>
+        )}
 
-        {/* Plain-language guide — the real attempt, explained simply */}
+        {/* Plain-language guide — trimmed so the input stays near the top. */}
         {status === 'idle' && (
           <div className="rounded-xl border border-cue-dim bg-cue/5 p-4 text-sm leading-relaxed">
             <p className="text-ink">
               <span className="font-semibold text-cue">The real attempt:</span>{' '}
-              You practiced twice — now write your best message on your own.
-              The AI will read it, give it a score out of 100, and show you
-              how to make it even better. This one earns XP. Take your time.
+              Write your best message on your own — the AI scores it out of 100
+              and shows you how to improve. This one earns XP.
             </p>
           </div>
         )}
