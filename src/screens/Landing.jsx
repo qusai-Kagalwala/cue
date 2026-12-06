@@ -8,23 +8,24 @@
 
 import { useProgress } from '../hooks/useProgress'
 
-// Theatre masks — the comedy/tragedy pair, the universal sign of the stage.
-// Matches Cue's avatar/motif world and actually reads at small sizes.
-function StageMark() {
+// Hero mark — a speech bubble with a rising "cue" spark inside: a clean,
+// literal nod to "a better prompt" without leaning on the theatre motif.
+function CueMark() {
   return (
-    <svg viewBox="0 0 96 64" className="h-16 w-auto" role="img" aria-label="Theatre masks">
-      {/* comedy mask (left) */}
-      <path d="M10 14 Q10 8 18 8 L36 8 Q42 8 42 16 L42 34 Q42 52 26 52 Q10 52 10 34 Z"
-        fill="var(--color-cue)" stroke="var(--color-stage)" stroke-width="2" />
-      <path d="M18 24 Q21 21 25 24 M31 24 Q34 21 37 24"
-        stroke="var(--color-stage)" stroke-width="2.4" fill="none" stroke-linecap="round" />
-      <path d="M17 36 Q26 46 35 36 Q26 40 17 36 Z" fill="var(--color-stage)" />
-      {/* tragedy mask (right) */}
-      <path d="M54 14 Q54 8 62 8 L80 8 Q86 8 86 16 L86 34 Q86 52 70 52 Q54 52 54 34 Z"
-        fill="var(--color-cue-bright)" stroke="var(--color-stage)" stroke-width="2" />
-      <path d="M61 26 L67 26 M73 26 L79 26"
-        stroke="var(--color-stage)" stroke-width="2.4" stroke-linecap="round" />
-      <path d="M63 42 Q70 36 77 42 Q70 40 63 42 Z" fill="var(--color-stage)" />
+    <svg viewBox="0 0 72 64" className="h-14 w-auto" role="img" aria-label="Cue">
+      {/* rounded speech bubble */}
+      <path
+        d="M12 8 H60 A8 8 0 0 1 68 16 V40 A8 8 0 0 1 60 48 H30 L18 58 V48 H12 A8 8 0 0 1 4 40 V16 A8 8 0 0 1 12 8 Z"
+        fill="none"
+        stroke="var(--color-cue)"
+        strokeWidth="3"
+        strokeLinejoin="round"
+      />
+      {/* the spark/cue inside — a four-point glint */}
+      <path
+        d="M36 18 L39 27 L48 30 L39 33 L36 42 L33 33 L24 30 L33 27 Z"
+        fill="var(--color-cue)"
+      />
     </svg>
   )
 }
@@ -58,26 +59,26 @@ export default function Landing({ onEnter }) {
       {/* ---------- HERO ---------- */}
       <section className="mx-auto max-w-3xl px-6 pb-8 pt-10 text-center sm:pt-16">
         <div className="mb-6 flex justify-center">
-          <StageMark />
+          <CueMark />
         </div>
         <p className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-faint">
-          a stage for talking to AI
+          learn to talk to AI well
         </p>
         <h1 className="font-display text-5xl font-semibold leading-[1.05] sm:text-7xl">
           Your cue to<br />
           <span className="text-cue">ask better.</span>
         </h1>
         <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted">
-          In the theatre, the <em>cue</em> is the prompter's whisper — the words
-          that pull the right performance out of an actor. Talking to AI is the
-          same craft. Cue teaches it, one line at a time.
+          A <em>cue</em> is the nudge that gets the right words out at the right
+          moment. Talking to AI is the same skill — and Cue helps you build it,
+          one prompt at a time.
         </p>
         <div className="mt-9 flex flex-col items-center gap-3">
           <button
             onClick={onEnter}
             className="group rounded-xl bg-cue px-8 py-3.5 font-display text-base font-semibold text-stage shadow-lg shadow-cue/20 transition-transform hover:scale-[1.03] active:scale-[0.99]"
           >
-            Take the stage
+            Start learning
             <span className="ml-1.5 inline-block transition-transform group-hover:translate-x-1">→</span>
           </button>
           <span className="font-mono text-xs text-faint">
@@ -152,7 +153,7 @@ export default function Landing({ onEnter }) {
         <p className="mt-4 leading-relaxed text-muted">
           You write prompts for everyday scenarios and get scored with real
           feedback — Cue coaches you to ask better, it never answers for you.
-          The path runs in three acts:
+          The path runs in three parts:
         </p>
 
         <div className="mt-8 space-y-4">
@@ -174,9 +175,9 @@ export default function Landing({ onEnter }) {
               The capstone — reading the AI
             </h3>
             <p className="mt-1 text-sm leading-relaxed text-muted">
-              The final act flips the craft around: not making AI understand
-              you, but understanding <em>it</em> — verifying, correcting, and
-              staying clear-eyed about AI-made photos, video, and code.
+              The last part flips it around: not making AI understand you, but
+              understanding <em>it</em> — verifying, correcting, and staying
+              clear-eyed about AI-made photos, video, and code.
             </p>
           </div>
         </div>
@@ -216,8 +217,8 @@ export default function Landing({ onEnter }) {
             <p className="font-display text-2xl text-cue">3</p>
             <h3 className="mt-2 font-display font-semibold text-ink">You improve</h3>
             <p className="mt-1 text-sm leading-relaxed text-muted">
-              Try again, climb the ranks, and carry the habit into your own
-              real conversations with AI.
+              Try again, level up, and carry the habit into your own real
+              conversations with AI.
             </p>
           </div>
         </div>
@@ -259,7 +260,7 @@ export default function Landing({ onEnter }) {
       {/* ---------- FINAL CTA ---------- */}
       <section className="mx-auto max-w-3xl px-6 py-16 text-center">
         <h2 className="font-display text-3xl font-semibold sm:text-4xl">
-          The stage is set.
+          Ready when you are.
         </h2>
         <p className="mx-auto mt-3 max-w-md text-muted">
           Your first lesson is one tap away. No sign-up, no waiting.
