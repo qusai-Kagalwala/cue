@@ -10,12 +10,12 @@
   /* ---- Palette: house lights down, one spotlight ---- */
   --color-stage: #0e0d0b;
   /* app background — warm near-black */
-  --color-surface: #171512;
-  /* cards, panels */
-  --color-raised: #1f1c17;
-  /* hover states, inputs */
-  --color-line: #2b2721;
-  /* borders, dividers */
+  --color-surface: #241f18;
+  /* cards, panels — lifted so they read as cards (1.19:1 on stage, was 1.07) */
+  --color-raised: #322c22;
+  /* hover states, inputs — a clear step above surface (1.41:1 on stage) */
+  --color-line: #473f31;
+  /* borders, dividers — now actually visible (1.58:1 on surface, was 1.23) */
 
   --color-ink: #ede8df;
   /* primary text — warm off-white */
@@ -28,8 +28,8 @@
   /* amber accent (~9.8:1 on stage, AAA ✓) */
   --color-cue-bright: #ffcb5c;
   /* hover */
-  --color-cue-dim: #6b5320;
-  /* borders/rings of amber elements */
+  --color-cue-dim: #9a7a3a;
+  /* borders/rings of amber elements, background blob/pattern (4.83:1 on stage, was a near-invisible 2.67) */
 
   --color-over: #e5484d;
   /* over token budget, errors */
