@@ -8,24 +8,19 @@
 
 import { useProgress } from '../hooks/useProgress'
 
-// Hero mark — a speech bubble with a rising "cue" spark inside: a clean,
-// literal nod to "a better prompt" without leaning on the theatre motif.
+// Hero mark — the "cue dot": the mark that flashes in the top corner of a film
+// frame to signal what comes next. It is literally what a cue is, it doubles as
+// a frame/screen, and it avoids the overused speech-bubble/spark logo.
 function CueMark() {
   return (
-    <svg viewBox="0 0 72 64" className="h-14 w-auto" role="img" aria-label="Cue">
-      {/* rounded speech bubble */}
-      <path
-        d="M12 8 H60 A8 8 0 0 1 68 16 V40 A8 8 0 0 1 60 48 H30 L18 58 V48 H12 A8 8 0 0 1 4 40 V16 A8 8 0 0 1 12 8 Z"
-        fill="none"
-        stroke="var(--color-cue)"
-        strokeWidth="3"
-        strokeLinejoin="round"
+    <svg viewBox="0 0 64 56" className="h-14 w-auto" role="img" aria-label="Cue">
+      {/* the frame */}
+      <rect
+        x="6" y="6" width="52" height="44" rx="7"
+        fill="none" stroke="var(--color-cue)" strokeWidth="3.5"
       />
-      {/* the spark/cue inside — a four-point glint */}
-      <path
-        d="M36 18 L39 27 L48 30 L39 33 L36 42 L33 33 L24 30 L33 27 Z"
-        fill="var(--color-cue)"
-      />
+      {/* the cue dot, top-right */}
+      <circle cx="46" cy="18" r="6" fill="var(--color-cue-bright)" />
     </svg>
   )
 }
