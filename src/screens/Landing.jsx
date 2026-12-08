@@ -14,10 +14,10 @@ function CueMark() {
   return (
     <svg viewBox="0 0 64 64" className="h-14 w-auto" role="img" aria-label="Cue">
       <path
-        d="M49 19 A20 20 0 1 0 49 45"
+        d="M48 18 A21 21 0 1 0 48 46"
         fill="none" stroke="var(--color-cue)" strokeWidth="6" strokeLinecap="round"
       />
-      <rect x="41" y="25" width="6" height="14" rx="3" fill="var(--color-cue-bright)" />
+      <rect x="54" y="25" width="5.5" height="14" rx="2.75" fill="var(--color-cue-bright)" />
     </svg>
   )
 }
@@ -40,8 +40,8 @@ export default function Landing({ onEnter }) {
       <header className="mx-auto flex max-w-5xl items-center justify-between px-6 py-6">
         <div className="flex items-center gap-2.5">
           <svg viewBox="0 0 64 64" className="h-7 w-auto" role="img" aria-label="Cue">
-            <path d="M49 19 A20 20 0 1 0 49 45" fill="none" stroke="var(--color-cue)" strokeWidth="6" strokeLinecap="round" />
-            <rect x="41" y="25" width="6" height="14" rx="3" fill="var(--color-cue-bright)" />
+            <path d="M48 18 A21 21 0 1 0 48 46" fill="none" stroke="var(--color-cue)" strokeWidth="6" strokeLinecap="round" />
+            <rect x="54" y="25" width="5.5" height="14" rx="2.75" fill="var(--color-cue-bright)" />
           </svg>
           <span className="leading-tight">
             <span className="block font-display text-xl font-semibold text-cue">Cue</span>
