@@ -8,19 +8,16 @@
 
 import { useProgress } from '../hooks/useProgress'
 
-// Hero mark — the "cue dot": the mark that flashes in the top corner of a film
-// frame to signal what comes next. It is literally what a cue is, it doubles as
-// a frame/screen, and it avoids the overused speech-bubble/spark logo.
+// Hero mark — a "C" monogram for Cue with a text-cursor bar resting in its
+// opening: it reads clearly as C, and the cursor signals "your cue to type."
 function CueMark() {
   return (
-    <svg viewBox="0 0 64 56" className="h-14 w-auto" role="img" aria-label="Cue">
-      {/* the frame */}
-      <rect
-        x="6" y="6" width="52" height="44" rx="7"
-        fill="none" stroke="var(--color-cue)" strokeWidth="3.5"
+    <svg viewBox="0 0 64 64" className="h-14 w-auto" role="img" aria-label="Cue">
+      <path
+        d="M49 19 A20 20 0 1 0 49 45"
+        fill="none" stroke="var(--color-cue)" strokeWidth="6" strokeLinecap="round"
       />
-      {/* the cue dot, top-right */}
-      <circle cx="46" cy="18" r="6" fill="var(--color-cue-bright)" />
+      <rect x="41" y="25" width="6" height="14" rx="3" fill="var(--color-cue-bright)" />
     </svg>
   )
 }
