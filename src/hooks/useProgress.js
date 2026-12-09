@@ -278,11 +278,9 @@ export function setSound(on) {
   setState({ soundOn: Boolean(on) })
 }
 
-export function setTheme(theme, force = false) {
-  // Light is normally a Level-3 unlock inside the app; the landing passes
-  // force=true so a first-time visitor can preview it before entering, and
-  // Test Mode lifts the gate the same way.
-  if (theme === 'light' && !force && !isTestMode() && state.level < 3) return
+export function setTheme(theme) {
+  // Light/Dark is a readability/accessibility choice, so it's free from day
+  // one — no level gate. (The `force` arg some callers pass is now a no-op.)
   if (theme !== 'light' && theme !== 'dark') return
   setState({ theme })
 }

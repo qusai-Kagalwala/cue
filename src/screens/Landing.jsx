@@ -26,7 +26,7 @@ export default function Landing({ onEnter }) {
   const { theme, setTheme } = useProgress()
   const isLight = theme === 'light'
   // light is normally a Level-3 unlock; on the landing we let anyone preview it
-  const toggleTheme = () => setTheme(isLight ? 'dark' : 'light', true)
+  const toggleTheme = () => setTheme(isLight ? 'dark' : 'light')
 
   return (
     <div className="relative min-h-dvh overflow-x-hidden bg-stage text-ink">
@@ -146,7 +146,7 @@ export default function Landing({ onEnter }) {
       </section>
 
       {/* ---------- ABOUT CUE ---------- */}
-      <section className="mx-auto max-w-3xl px-6">
+      <section className="mx-auto mt-16 max-w-3xl px-6">
         <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-cue">
           about Cue
         </p>

@@ -102,9 +102,11 @@ export default function SeasonReport() {
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
-      <InlineHint id="progress">
-        Your stats across every lesson — scores, streaks, and how your prompting has sharpened over time.
-      </InlineHint>
+      {tab === 'report' && (
+        <InlineHint id="progress">
+          Your stats across every lesson — scores, streaks, and how your prompting has sharpened over time.
+        </InlineHint>
+      )}
       <header className="space-y-2">
         <p className="font-mono text-xs uppercase tracking-widest text-faint">
           your progress

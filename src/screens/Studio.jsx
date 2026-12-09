@@ -17,8 +17,10 @@ import { draftPrompt } from '../lib/gemini'
 import { saveToLibrary } from '../lib/storage'
 import InlineHint from '../components/InlineHint'
 
-// which stages truly analyse a reference vs. describe-only (honest UX)
-const ANALYSES_REFERENCE = { text: true, code: true, image: true }
+// Media-only stages can't read a pasted reference, so they ask you to
+// DESCRIBE it. Every other stage is text/code-based and takes a pasted
+// sample. (image reads an uploaded image via ACCEPTS_IMAGE below.)
+const MEDIA_ONLY_REFERENCE = { audio: true, video: true }
 // stages where uploading an actual image helps (vision)
 const ACCEPTS_IMAGE = { image: true }
 
@@ -56,7 +58,8 @@ export default function Studio() {
   const guide = guideFor(stageId)
   const craft = promptGuideFor(stageId)
   const stageLabel = (stages.find((x) => x.id === stageId)?.label) ?? 'Text'
-  const refAnalysed = ANALYSES_REFERENCE[stageId]
+  // Text/code-based stages take a pasted sample; audio/video can't.
+  const refAnalysed = !MEDIA_ONLY_REFERENCE[stageId]
   const acceptsImage = ACCEPTS_IMAGE[stageId]
 
   async function run() {

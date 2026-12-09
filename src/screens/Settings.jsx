@@ -12,13 +12,12 @@ import Icon from '../components/Icon'
 import { downloadExport, validateImport, applyImport } from '../lib/portability'
 
 export default function Settings({ onNavigate }) {
-  const { persona, setPersona, resetProgress, level, theme, setTheme, soundOn, setSound, doodlesOn, setDoodles, testMode, enableTestMode, disableTestMode } = useProgress()
+  const { persona, setPersona, resetProgress, theme, setTheme, soundOn, setSound, doodlesOn, setDoodles, testMode, enableTestMode, disableTestMode } = useProgress()
   const [confirming, setConfirming] = useState(false)
   const [importError, setImportError] = useState(null)
   const [importReady, setImportReady] = useState(null) // validated file waiting for confirm
   const [testPw, setTestPw] = useState('')
   const [testPwError, setTestPwError] = useState(false)
-  const themeUnlocked = level >= 3 || testMode
 
   // v2-14 — read the chosen file, validate, stage for confirmation
   function handleImportFile(e) {
@@ -107,39 +106,32 @@ export default function Settings({ onNavigate }) {
         )}
       </section>
 
-      {/* v2-15 — Theme: light is the Level 3 unlock */}
+      {/* Theme: free from day one — readability shouldn't be gated. */}
       <section className="space-y-3">
         <div>
           <h2 className="font-display font-semibold">Theme</h2>
-          <p className="text-sm text-muted">
-            {themeUnlocked
-              ? 'Light or dark — your call.'
-              : 'The light theme unlocks at Level 3. Dark is the default until then.'}
-          </p>
+          <p className="text-sm text-muted">Light or dark — your call.</p>
         </div>
         <div className="flex flex-wrap gap-2">
           {[
-            ['dark', 'Dark', 'moon', true],
-            ['light', 'Light', 'sun', themeUnlocked],
-          ].map(([id, label, icon, unlocked]) => {
+            ['dark', 'Dark', 'moon'],
+            ['light', 'Light', 'sun'],
+          ].map(([id, label, icon]) => {
             const active = theme === id
             return (
               <button
                 key={id}
-                onClick={() => unlocked && setTheme(id)}
-                disabled={!unlocked}
+                onClick={() => setTheme(id)}
                 aria-pressed={active}
                 className={`rounded-full border px-4 py-2 text-sm transition-colors ${
                   active
                     ? 'border-cue bg-cue/10 text-cue'
-                    : unlocked
-                      ? 'border-line bg-raised text-ink hover:border-cue-dim hover:text-cue'
-                      : 'cursor-not-allowed border-line bg-surface text-faint'
+                    : 'border-line bg-raised text-ink hover:border-cue-dim hover:text-cue'
                 }`}
               >
                 <span className="inline-flex items-center gap-1.5">
-                  <Icon name={unlocked ? icon : 'lock'} />
-                  {unlocked ? label : `${label} · Lv 3`}
+                  <Icon name={icon} />
+                  {label}
                 </span>
               </button>
             )
