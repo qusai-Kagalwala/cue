@@ -61,16 +61,19 @@ async function requestReview(pastedPrompt, pastedAnswer) {
 
 function QuotaStrip({ left, allowance, tab }) {
   return (
-    <div className="flex items-center justify-between rounded-xl border border-line bg-surface px-4 py-2.5 font-mono text-xs">
+    <div>
       <InlineHint id={tab === 'review' ? 'review' : 'sandbox'}>
         {tab === 'review'
           ? 'Paste a prompt you already sent and the answer you got back — Cue reviews whether the answer landed and traces what went wrong to the prompt.'
           : 'No lessons here — just a free space to test any prompt and get it scored. Great for trying ideas before a real challenge.'}
       </InlineHint>
-      <span className="text-muted">evaluations left today</span>
-      <span className={left > 0 ? 'text-cue' : 'text-over'}>
-        {left} / {allowance}
-      </span>
+      {/* Limit sits on its own line — never crammed against the hint. */}
+      <div className="flex items-center justify-end gap-2 rounded-xl border border-line bg-surface px-4 py-2 font-mono text-xs whitespace-nowrap">
+        <span className="text-muted">evaluations left today</span>
+        <span className={left > 0 ? 'text-cue' : 'text-over'}>
+          {left} / {allowance}
+        </span>
+      </div>
     </div>
   )
 }
