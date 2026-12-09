@@ -64,8 +64,8 @@ function QuotaStrip({ left, allowance, tab }) {
     <div>
       <InlineHint id={tab === 'review' ? 'review' : 'sandbox'}>
         {tab === 'review'
-          ? 'Paste a prompt you already sent and the answer you got back — Cue reviews whether the answer landed and traces what went wrong to the prompt.'
-          : 'No lessons here — just a free space to test any prompt and get it scored. Great for trying ideas before a real challenge.'}
+          ? 'Tip: if the answer missed, the fix is usually in the prompt — a missing detail, the wrong format, or no example.'
+          : 'Tip: add who it’s for and what format you want back — that one change moves most scores the most.'}
       </InlineHint>
       {/* Limit sits on its own line — never crammed against the hint. */}
       <div className="flex items-center justify-end gap-2 rounded-xl border border-line bg-surface px-4 py-2 font-mono text-xs whitespace-nowrap">

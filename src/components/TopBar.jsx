@@ -34,7 +34,7 @@ function IconButton({ label, active, onClick, children }) {
   )
 }
 
-export default function TopBar({ screen, onNavigate }) {
+export default function TopBar({ screen, onNavigate, onHome }) {
   const { streak, xp, level, activeStage: stage } = useProgress()
   const reduce = useReducedMotion()
 
@@ -58,9 +58,10 @@ export default function TopBar({ screen, onNavigate }) {
     <header className="sticky top-0 z-10 border-b border-line bg-stage/90 backdrop-blur">
       <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4 lg:px-6">
 
-        {/* Logo — always returns to the challenge (zero-friction rule) */}
+        {/* Logo — returns to the landing page (home). */}
         <button
-          onClick={() => onNavigate(SCREENS.CHALLENGE)}
+          onClick={() => (onHome ? onHome() : onNavigate(SCREENS.CHALLENGE))}
+          aria-label="Cue — home"
           className="rounded-lg px-1 font-display text-xl font-bold text-cue"
         >
           Cue
@@ -146,7 +147,7 @@ export default function TopBar({ screen, onNavigate }) {
           {/* v3-1c — current stage chip (hidden on tiny screens) */}
           <button
             onClick={() => onNavigate(SCREENS.MAP)}
-            title="Change track"
+            title="Change stage"
             className="hidden rounded-full border border-line px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-muted transition-colors hover:border-cue-dim hover:text-cue sm:inline-block"
           >
             {(STAGES[stage] ?? STAGES.text).label}

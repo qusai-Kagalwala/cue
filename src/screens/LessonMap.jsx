@@ -43,7 +43,7 @@ export default function LessonMap({ onNavigate, onPractice }) {
   return (
     <div className="mx-auto max-w-3xl space-y-5">
       <InlineHint id="map">
-        This is your track. Each lesson has three tiers — try Solo first, then Guided and Assisted if you want more scaffolding.
+        This is your stage. Each lesson has three tiers — try Solo first, then Guided and Assisted if you want more scaffolding.
       </InlineHint>
       <header className="space-y-1">
         <p className="font-mono text-xs uppercase tracking-widest text-faint">

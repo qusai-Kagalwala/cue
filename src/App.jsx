@@ -38,6 +38,12 @@ export default function App() {
   }, [theme])
   const [practiceLessonId, setPracticeLessonId] = useState(null) // v2-5c
 
+  // Reset scroll to the top whenever the screen changes, so you never land
+  // halfway down the next page carrying the previous page's scroll offset.
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [screen])
+
   function openPractice(lessonId, tier) {
     setPracticeLessonId(lessonId)
     setScreen(tier === 'assisted' ? SCREENS.ASSISTED : SCREENS.GUIDED)
@@ -53,6 +59,14 @@ export default function App() {
   function enterFromLanding() {
     updateState({ landingSeen: true })
     setShowLanding(false)
+  }
+
+  // Clicking the Cue logo returns to the landing page (a real home), rather
+  // than dropping into the active lesson. Progress is untouched — re-entering
+  // lands you back where you were.
+  function goHome() {
+    window.scrollTo(0, 0)
+    setShowLanding(true)
   }
 
   useEffect(() => {
@@ -76,7 +90,7 @@ export default function App() {
     <div className="min-h-dvh">
       <AnimatedBackground />
       <CursorGlow />
-      <TopBar screen={screen} onNavigate={setScreen} />
+      <TopBar screen={screen} onNavigate={setScreen} onHome={goHome} />
 
       <main
         key={screen}

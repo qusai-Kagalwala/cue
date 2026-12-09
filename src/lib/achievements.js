@@ -40,15 +40,15 @@ export const ACHIEVEMENTS = [
     id: 'act-one',
     sticker: 'filmstrip',
     title: 'Halfway',
-    description: 'Cleared the first four lessons of a track.',
+    description: 'Cleared the first four lessons of a stage.',
     check: ({ state }) =>
       anyStageHas(state, CORE.slice(0, 4)),
   },
   {
     id: 'closing-night',
     sticker: 'star',
-    title: 'Track Complete',
-    description: 'Finished every lesson in a track.',
+    title: 'Stage Complete',
+    description: 'Finished every lesson in a stage.',
     check: ({ state }) =>
       anyStageHas(state, CORE),
   },

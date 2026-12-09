@@ -22,6 +22,21 @@ const ANALYSES_REFERENCE = { text: true, code: true, image: true }
 // stages where uploading an actual image helps (vision)
 const ACCEPTS_IMAGE = { image: true }
 
+// Per-type placeholder so the example matches the selected output type,
+// instead of always showing an Image-style example.
+const GOAL_PLACEHOLDER = {
+  text: 'e.g. a warm but firm email asking my landlord to fix the leaking tap',
+  image: 'e.g. a moody poster for a jazz night at a small cafe',
+  video: 'e.g. a 15-second product clip — slow pan over a steaming coffee cup',
+  audio: 'e.g. a calm 30-second voiceover script for a meditation app',
+  code: 'e.g. a Python function that de-duplicates a CSV by email column',
+  agent: 'e.g. an assistant that triages my inbox and drafts replies to review',
+  rag: 'e.g. feed the AI my notes so it answers only from them',
+  automation: 'e.g. when a form is submitted, add a row and send a Slack ping',
+  system: "e.g. the standing rules for a support bot's tone and limits",
+}
+const DEFAULT_GOAL_PLACEHOLDER = 'e.g. describe what you want to make'
+
 export default function Studio() {
   // The Studio drafts prompts. The Reading capstone (comprehend) is about
   // reading an AI's answer, not writing a prompt — so it's excluded here.
@@ -135,7 +150,7 @@ export default function Studio() {
           value={goal}
           onChange={(e) => setGoal(e.target.value)}
           rows={3}
-          placeholder="e.g. a moody poster for a jazz night at a small cafe"
+          placeholder={GOAL_PLACEHOLDER[stageId] ?? DEFAULT_GOAL_PLACEHOLDER}
           className="w-full resize-none rounded-xl border border-line bg-surface p-3 text-sm text-ink outline-none transition-colors focus:border-cue focus:ring-1 focus:ring-cue/30"
         />
       </div>
