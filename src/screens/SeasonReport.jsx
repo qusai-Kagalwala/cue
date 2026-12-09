@@ -162,7 +162,7 @@ export default function SeasonReport() {
           {/* Season totals */}
           <div className="grid grid-cols-3 gap-3 text-center">
             {[
-              ['performances', totals.total],
+              [totals.total === 1 ? 'performance' : 'performances', totals.total],
               ['average', totals.avg],
               ['best', totals.best],
             ].map(([label, value]) => (

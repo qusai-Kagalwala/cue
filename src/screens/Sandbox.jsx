@@ -21,7 +21,7 @@ import ResultsPanel from '../components/ResultsPanel'
 
 const TABS = [
   { id: 'freeplay', label: 'Freeplay' },
-  { id: 'review', label: "The Critic's Review" },
+  { id: 'review', label: 'Review an answer' },
 ]
 
 // Freeplay lesson shell — existing proxy + rubric work unchanged.
@@ -59,11 +59,13 @@ async function requestReview(pastedPrompt, pastedAnswer) {
   return { ...r, model: body.model ?? null }
 }
 
-function QuotaStrip({ left, allowance }) {
+function QuotaStrip({ left, allowance, tab }) {
   return (
     <div className="flex items-center justify-between rounded-xl border border-line bg-surface px-4 py-2.5 font-mono text-xs">
-      <InlineHint id="sandbox">
-        No lessons here — just a free space to test any prompt and get it scored. Great for trying ideas before a real challenge.
+      <InlineHint id={tab === 'review' ? 'review' : 'sandbox'}>
+        {tab === 'review'
+          ? 'Paste a prompt you already sent and the answer you got back — Cue reviews whether the answer landed and traces what went wrong to the prompt.'
+          : 'No lessons here — just a free space to test any prompt and get it scored. Great for trying ideas before a real challenge.'}
       </InlineHint>
       <span className="text-muted">evaluations left today</span>
       <span className={left > 0 ? 'text-cue' : 'text-over'}>
@@ -76,7 +78,7 @@ function QuotaStrip({ left, allowance }) {
 function QuotaExhausted() {
   return (
     <div className="rounded-xl border border-cue-dim bg-cue/5 p-4 text-sm leading-relaxed text-muted">
-      <span className="text-ink">House is full for today.</span> Your sandbox
+      <span className="text-ink">That's all for today.</span> Your practice
       evaluations reset tomorrow — and every level you gain adds one more per
       day. Meanwhile, the lessons and replays are always open.
     </div>
@@ -142,12 +144,12 @@ export default function Sandbox() {
           Practice
         </p>
         <h1 className="font-display text-2xl font-semibold sm:text-3xl">
-          {tab === 'freeplay' ? 'Freeplay' : "The Critic's Review"}
+          {tab === 'freeplay' ? 'Freeplay' : 'Review an answer'}
         </h1>
         <p className="max-w-[65ch] text-sm text-muted">
           {tab === 'freeplay'
-            ? 'Rehearsal room: bring any real prompt from your life and get it scored. No XP, no history — just practice.'
-            : 'Paste a prompt you sent to any AI and the answer it gave you. The Critic judges whether the answer was up to the mark — and traces its weaknesses back to your prompt.'}
+            ? 'A free space: bring any real prompt from your life and get it scored. No XP, no history — just practice.'
+            : 'Paste a prompt you sent to any AI and the answer it gave you. Cue judges whether the answer was good enough — and traces its weaknesses back to your prompt.'}
         </p>
       </header>
 
@@ -170,7 +172,7 @@ export default function Sandbox() {
         ))}
       </div>
 
-      <QuotaStrip left={left} allowance={allowance} />
+      <QuotaStrip left={left} allowance={allowance} tab={tab} />
 
       {/* ---- FREEPLAY ---- */}
       {tab === 'freeplay' &&
@@ -257,7 +259,7 @@ export default function Sandbox() {
                     }
                     className="rounded-lg bg-cue px-6 py-2.5 font-medium text-stage transition-colors hover:bg-cue-bright disabled:cursor-not-allowed disabled:bg-raised disabled:text-faint"
                   >
-                    Summon The Critic
+                    Review this answer
                   </button>
                 </div>
               </>
@@ -268,7 +270,7 @@ export default function Sandbox() {
             )}
             {rvStatus === 'error' && (
               <p className="rounded-xl border border-line bg-surface p-4 font-mono text-sm text-muted">
-                The Critic couldn't be reached — a review needs the live
+                The reviewer couldn't be reached — a review needs the live
                 evaluator, so nothing was judged and your evaluation was
                 not counted. Try again in a moment.
               </p>

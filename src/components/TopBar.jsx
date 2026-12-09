@@ -132,7 +132,7 @@ export default function TopBar({ screen, onNavigate }) {
 
           {/* Studio — draft a real prompt */}
           <IconButton
-            label="Studio"
+            label="Draft a prompt"
             active={screen === SCREENS.STUDIO}
             onClick={() => onNavigate(SCREENS.STUDIO)}
           >
@@ -146,7 +146,7 @@ export default function TopBar({ screen, onNavigate }) {
           {/* v3-1c — current stage chip (hidden on tiny screens) */}
           <button
             onClick={() => onNavigate(SCREENS.MAP)}
-            title="Switch stage"
+            title="Change track"
             className="hidden rounded-full border border-line px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-muted transition-colors hover:border-cue-dim hover:text-cue sm:inline-block"
           >
             {(STAGES[stage] ?? STAGES.text).label}

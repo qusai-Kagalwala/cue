@@ -113,8 +113,8 @@ export default function Settings({ onNavigate }) {
           <h2 className="font-display font-semibold">Theme</h2>
           <p className="text-sm text-muted">
             {themeUnlocked
-              ? 'House lights up or down — your call.'
-              : 'The light theme unlocks at Level 3. Dark suits the stage until then.'}
+              ? 'Light or dark — your call.'
+              : 'The light theme unlocks at Level 3. Dark is the default until then.'}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -201,15 +201,15 @@ export default function Settings({ onNavigate }) {
         <div>
           <h2 className="font-display font-semibold">About Cue</h2>
           <p className="text-sm text-muted">
-            New here, or showing someone around? The Programme is the full
-            guide — every feature, where to find it, how to use it.
+            New here, or showing someone around? The guide covers every
+            feature — where to find it, and how to use it.
           </p>
         </div>
         <button
           onClick={() => onNavigate(SCREENS.PROGRAMME)}
           className="rounded-lg border border-cue-dim px-5 py-2 text-sm text-cue transition-colors hover:bg-cue/10"
         >
-          <span className="inline-flex items-center gap-1.5"><Icon name="book" /> Open the Programme</span>
+          <span className="inline-flex items-center gap-1.5"><Icon name="book" /> Open the guide</span>
         </button>
       </section>
 

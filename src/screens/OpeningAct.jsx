@@ -308,7 +308,7 @@ function PersonaBeat({ onNext }) {
   return (
     <div className="space-y-5 text-center">
       <h2 className="font-display text-2xl font-semibold">
-        Who’s taking the stage tonight?
+        Who are you learning as?
       </h2>
       <p className="text-sm text-muted">Examples read better in your world.</p>
 
@@ -367,13 +367,13 @@ function CurtainBeat({ onComplete, name }) {
   return (
     <div className="space-y-5 text-center">
       <p className="font-mono text-xs uppercase tracking-widest text-faint">
-        curtain up
+        you're set
       </p>
       <h2 className="font-display text-3xl font-bold text-cue">
-        Places{name ? `, ${name}` : ''}.
+        Ready{name ? `, ${name}` : ''}.
       </h2>
       <p className="text-muted">Lesson 1 begins.</p>
-      <Continue onClick={onComplete}>Take the stage →</Continue>
+      <Continue onClick={onComplete}>Start learning →</Continue>
     </div>
   )
 }
@@ -560,7 +560,7 @@ function NameBeatWrapper({ onDone }) {
   return (
     <div className="space-y-5 text-center">
       <h2 className="font-display text-2xl font-semibold">
-        Every performance needs a name on the programme.
+        What should we call you?
       </h2>
       <input
         value={value}

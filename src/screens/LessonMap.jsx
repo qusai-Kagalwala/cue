@@ -43,7 +43,7 @@ export default function LessonMap({ onNavigate, onPractice }) {
   return (
     <div className="mx-auto max-w-3xl space-y-5">
       <InlineHint id="map">
-        This is your season. Each lesson has three tiers — try Solo first, then Guided and Assisted if you want more scaffolding.
+        This is your track. Each lesson has three tiers — try Solo first, then Guided and Assisted if you want more scaffolding.
       </InlineHint>
       <header className="space-y-1">
         <p className="font-mono text-xs uppercase tracking-widest text-faint">
@@ -120,7 +120,9 @@ export default function LessonMap({ onNavigate, onPractice }) {
           const best = lessonScores[lesson.id]
           const done = best != null
           const current = i === currentLessonIndex
-          const locked = !done && i > unlockedThrough
+          // Test mode opens every lesson — pick any of them, in any order,
+          // without the level/queue gating a real user would progress through.
+          const locked = !testMode && !done && i > unlockedThrough
 
           return (
             <motion.li
@@ -226,7 +228,7 @@ export default function LessonMap({ onNavigate, onPractice }) {
           {encoreUnlocked ? "Tonight's challenge awaits" : <span className="inline-flex items-center gap-1.5"><Icon name="lock" /> Unlocks at Level 4</span>}
         </p>
         <p className="mt-0.5 text-sm text-muted">
-          Every skill at once, tight token budget, 100 base XP — one bow per day.
+          Every skill at once, tight token budget, 100 base XP — once a day.
         </p>
       </button>
     </div>
